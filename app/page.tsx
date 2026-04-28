@@ -478,7 +478,7 @@ export default function Home() {
             className="btn btn-primary"
             style={{ padding: "1rem 3rem", fontSize: "1.1rem" }}
           >
-            tkgereziher@gmail.com
+            Get in touch
           </a>
         </section>
       </main>
