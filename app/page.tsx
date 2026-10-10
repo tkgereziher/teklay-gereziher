@@ -3,16 +3,47 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
+const faqs = [
+  {
+    q: "What is your availability and turnaround time for new projects?",
+    a: "I am actively taking on select freelance contracts, MVP builds, and architectural advisory engagements. For new sprints, onboarding typically kicks off within 3 to 5 business days following scope alignment.",
+  },
+  {
+    q: "How do you handle timezones for remote international collaboration?",
+    a: "I provide reliable overlapping working hours with clients across North America (EST/PST), Europe (GMT/CET), and the Middle East/Africa. I communicate proactively via Slack, GitHub/GitLab, and Loom so work progresses with zero friction.",
+  },
+  {
+    q: "Do you work on fixed-price milestones or monthly sprint retainers?",
+    a: "Both models are supported. For clearly scoped features, refactorings, or new platform builds, I work on transparent fixed-price milestone contracts. For ongoing architecture, feature velocity, or team advisory, I operate on dedicated weekly or monthly sprint retainers.",
+  },
+  {
+    q: "Can you modernize or troubleshoot an existing, complex codebase?",
+    a: "Yes, this is one of my core specialties. Much of my enterprise work involves stepping into existing systems to diagnose database bottlenecks, untangle monoliths into clean microservices, and optimize API latency without causing regressions or downtime.",
+  },
+  {
+    q: "What happens after delivery? Do you provide warranty & support?",
+    a: "Every engagement includes verified deployment telemetry, thorough architectural documentation, and a post-launch warranty support window to guarantee platform stability and smoothly onboard your internal team.",
+  },
+];
+
 export default function Home() {
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [copied, setCopied] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
     const currentTheme =
       (document.documentElement.getAttribute("data-theme") as "light" | "dark") ||
       "light";
     setTheme(currentTheme);
+
+    const removeNextIndicators = () => {
+      const logo = document.getElementById("next-logo");
+      if (logo) logo.remove();
+      document.querySelectorAll("nextjs-portal").forEach((p) => p.remove());
+    };
+    removeNextIndicators();
 
     const handleMouseMove = (e: MouseEvent) => {
       cardsRef.current.forEach((card) => {
@@ -58,6 +89,16 @@ export default function Home() {
             <a href="#" className="logo">
               TK<span className="text-gradient">.Dev</span>
             </a>
+          </div>
+
+          <div className="nav-center">
+            <div className="availability-badge" style={{ margin: 0 }}>
+              <span className="pulse-dot"></span>
+              <span>Available for Freelance</span>
+            </div>
+          </div>
+
+          <div className="nav-right">
             <ul className="nav-links">
               <li>
                 <a href="#about">About</a>
@@ -69,18 +110,19 @@ export default function Home() {
                 <a href="#projects">Case Studies</a>
               </li>
               <li>
+                <a href="#process">Process</a>
+              </li>
+              <li>
                 <a href="#experience">Experience</a>
               </li>
               <li>
-                <a href="#education">Credentials</a>
+                <a href="#faq">FAQ</a>
               </li>
               <li>
                 <a href="#contact">Contact</a>
               </li>
             </ul>
-          </div>
 
-          <div className="nav-right">
             <button
               type="button"
               onClick={toggleTheme}
@@ -91,8 +133,8 @@ export default function Home() {
               <span className="theme-toggle-icon">
                 {theme === "light" ? (
                   <svg
-                    width="17"
-                    height="17"
+                    width="18"
+                    height="18"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -104,8 +146,8 @@ export default function Home() {
                   </svg>
                 ) : (
                   <svg
-                    width="17"
-                    height="17"
+                    width="18"
+                    height="18"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -125,93 +167,112 @@ export default function Home() {
                   </svg>
                 )}
               </span>
-              <span>{theme === "light" ? "Dark Mode" : "Light Mode"}</span>
             </button>
           </div>
         </div>
       </header>
 
-      <main className="container">
-        {/* Hero Section */}
-        <section id="about" className="hero">
-          <div>
-            <div className="availability-badge">
-              <span className="pulse-dot"></span>
-              <span>Available for Freelance &amp; Consulting</span>
-            </div>
+      <main>
+        {/* Modern Split Hero Section */}
+        <section id="about" className="hero-section">
+          <div className="hero-container">
+            <div className="hero-split">
+              <div className="hero-content-col">
+                {/* Social proof / Trust badge */}
+                <div className="hero-trust-badge">
+                  <div className="trust-avatar-group">
+                    <span>⚡</span>
+                  </div>
+                  <div className="trust-text">
+                    <strong>15+</strong> Enterprise Systems Delivered
+                  </div>
+                </div>
 
-            <div className="profile-img-wrapper">
-              <Image
-                src="/tk.jpg"
-                alt="Teklay Gereziher Profile"
-                width={200}
-                height={200}
-                className="profile-img"
-                priority
-              />
-            </div>
+                {/* Main Headline */}
+                <div className="hero-headline-group">
+                  <div className="hero-intro-text">IT&apos;S ME</div>
+                  <h1 className="hero-title">
+                    TEKLAY <span className="text-gradient">GEREZIHER</span>
+                  </h1>
+                  <div className="hero-role-badge">
+                    Senior Full-Stack Engineer &amp; System Architect
+                  </div>
+                </div>
 
-            <h1>
-              Architecting <span className="text-gradient">Resilient Enterprise Backends</span> &amp; High-Performance Web Platforms
-            </h1>
-            <h2>Teklay Gereziher &middot; Senior Full-Stack Engineer &amp; System Architect</h2>
-            
-            <p className="subtitle">
-              Helping fast-growing businesses and logistics enterprises eliminate architecture bottlenecks, scale microservices, and deliver high-availability platforms supporting 10,000+ concurrent transactions. Over 6 years of expertise across ASP.NET Core, Angular 19+, Laravel, and Flutter with proven 40% performance gains.
-            </p>
+                {/* Clean, Simple Bio */}
+                <p className="hero-lead-text">
+                  I architect resilient microservices, high-throughput backends, and reactive web platforms that scale seamlessly under heavy production load.
+                </p>
 
-            <div className="btn-group">
-              <a href="#contact" className="btn btn-primary">
-                Let's Discuss Your Project
-              </a>
-              <a href="#projects" className="btn btn-secondary">
-                View Case Studies
-              </a>
-              <a
-                href="https://linkedin.com/in/tkgereziher"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                LinkedIn Profile
-              </a>
-            </div>
+                {/* Action Buttons */}
+                <div className="hero-cta-group">
+                  <a href="#contact" className="btn btn-primary">
+                    Discuss Your Project
+                  </a>
+                  <a href="#projects" className="btn btn-secondary">
+                    View Case Studies
+                  </a>
+                </div>
 
-            {/* Impact Metric Strip */}
-            <div className="stats-strip">
-              <div className="stat-item">
-                <div className="stat-number gradient-accent">6+ Years</div>
-                <div className="stat-label">Production Experience</div>
+                {/* Integrated Stats Row */}
+                <div className="hero-stats-row">
+                  <div className="hero-stat-card">
+                    <div className="hero-stat-val gradient-accent">6+</div>
+                    <div className="hero-stat-lbl">Years Experience</div>
+                  </div>
+                  <div className="hero-stat-card">
+                    <div className="hero-stat-val">15+</div>
+                    <div className="hero-stat-lbl">Systems Delivered</div>
+                  </div>
+                  <div className="hero-stat-card">
+                    <div className="hero-stat-val gradient-accent">100%</div>
+                    <div className="hero-stat-lbl">On-Time Delivery</div>
+                  </div>
+                </div>
               </div>
-              <div className="stat-item">
-                <div className="stat-number">10K+</div>
-                <div className="stat-label">Daily Transactions Handled</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number gradient-accent">40%</div>
-                <div className="stat-label">System Concurrency Gain</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-number">100%</div>
-                <div className="stat-label">On-Time Client Delivery</div>
+
+              {/* Right Column: Hero Portrait */}
+              <div className="hero-portrait-col">
+                <div className="hero-portrait-card">
+                  <div className="hero-portrait-frame">
+                    <Image
+                      src="/tk.jpg"
+                      alt="Teklay Gereziher - Senior Full-Stack Engineer & System Architect"
+                      width={440}
+                      height={550}
+                      className="hero-portrait-img"
+                      priority
+                    />
+                  </div>
+
+                  {/* Floating Call to Action Pill */}
+                  <a href="#contact" className="hero-floating-cta">
+                    <span className="floating-cta-icon">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                    </span>
+                    <span>Schedule a Call</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Services / What I Deliver */}
-        <section id="services">
-          <h2>Solutions &amp; Capabilities</h2>
-          <p
-            style={{
-              textAlign: "center",
-              maxWidth: "700px",
-              margin: "-2rem auto var(--spacing-xl)",
-              color: "var(--text-secondary)",
-            }}
-          >
-            Engineering robust architectures, zero-lag interfaces, and high-throughput systems designed to solve critical business bottlenecks.
-          </p>
+        <div className="container">
+          {/* Services / What I Deliver */}
+          <section id="services">
+          <div className="section-header">
+            <span className="section-eyebrow">Expertise &amp; Capabilities</span>
+            <h2>Solutions &amp; Capabilities</h2>
+            <p className="section-subtitle">
+              Engineering robust architectures, zero-lag interfaces, and high-throughput systems designed to solve critical business bottlenecks.
+            </p>
+          </div>
 
           <div className="single-col-list">
             {/* Capability 1 */}
@@ -413,17 +474,13 @@ export default function Home() {
 
         {/* Projects / Case Studies */}
         <section id="projects">
-          <h2>Featured Case Studies</h2>
-          <p
-            style={{
-              textAlign: "center",
-              maxWidth: "700px",
-              margin: "-2rem auto var(--spacing-xl)",
-              color: "var(--text-secondary)",
-            }}
-          >
-            Real-world systems engineered to solve complex operational challenges with measurable business outcomes.
-          </p>
+          <div className="section-header">
+            <span className="section-eyebrow">Proof of Work</span>
+            <h2>Featured Case Studies &amp; Outcomes</h2>
+            <p className="section-subtitle">
+              Real-world systems engineered to solve complex operational challenges with measurable business outcomes.
+            </p>
+          </div>
 
           <div className="single-col-list">
             {/* Trucksload Case Study */}
@@ -578,9 +635,114 @@ export default function Home() {
           </div>
         </section>
 
+        {/* How We Work / Process Blueprint */}
+        <section id="process">
+          <div className="section-header">
+            <span className="section-eyebrow">Client Engagement Blueprint</span>
+            <h2>How We Work Together</h2>
+            <p className="section-subtitle">
+              A predictable, milestone-driven engineering framework designed to eliminate project risk and deliver production-ready software on schedule.
+            </p>
+          </div>
+
+          <div className="process-grid">
+            {/* Step 1 */}
+            <div className="process-card" ref={addToRefs}>
+              <div className="process-card-top">
+                <span className="process-step-num">01</span>
+                <div className="process-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </div>
+              </div>
+              <h3>Architecture &amp; Scope Audit</h3>
+              <p>
+                In-depth review of business objectives, system bottlenecks, data flows, and non-functional requirements to set clear technical boundaries and KPIs.
+              </p>
+              <ul className="process-deliverables-list">
+                <li><span className="process-check">✓</span> System Architecture Blueprint</li>
+                <li><span className="process-check">✓</span> Technology &amp; Risk Assessment</li>
+                <li><span className="process-check">✓</span> Milestone &amp; SLA Alignment</li>
+              </ul>
+            </div>
+
+            {/* Step 2 */}
+            <div className="process-card" ref={addToRefs}>
+              <div className="process-card-top">
+                <span className="process-step-num">02</span>
+                <div className="process-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <h3>Milestone-Driven Sprints</h3>
+              <p>
+                Structured 1–2 week sprints delivering iterative, testable features with continuous staging deployments and asynchronous video walkthroughs.
+              </p>
+              <ul className="process-deliverables-list">
+                <li><span className="process-check">✓</span> Working Staging Previews</li>
+                <li><span className="process-check">✓</span> Async Slack &amp; Loom Demos</li>
+                <li><span className="process-check">✓</span> Transparent Task Tracking</li>
+              </ul>
+            </div>
+
+            {/* Step 3 */}
+            <div className="process-card" ref={addToRefs}>
+              <div className="process-card-top">
+                <span className="process-step-num">03</span>
+                <div className="process-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3>Clean Code &amp; Rigorous QA</h3>
+              <p>
+                Strict adherence to Clean Architecture, SOLID principles, high-coverage unit &amp; integration test suites, and automated CI/CD security checks.
+              </p>
+              <ul className="process-deliverables-list">
+                <li><span className="process-check">✓</span> Automated Test Coverage</li>
+                <li><span className="process-check">✓</span> CI/CD Automated Pipelines</li>
+                <li><span className="process-check">✓</span> Zero Technical Debt Policy</li>
+              </ul>
+            </div>
+
+            {/* Step 4 */}
+            <div className="process-card" ref={addToRefs}>
+              <div className="process-card-top">
+                <span className="process-step-num">04</span>
+                <div className="process-icon-box">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </div>
+              </div>
+              <h3>Zero-Downtime Rollout</h3>
+              <p>
+                Canary or blue/green production deployment with real-time performance telemetry, comprehensive system documentation, and warranty support.
+              </p>
+              <ul className="process-deliverables-list">
+                <li><span className="process-check">✓</span> Zero-Downtime Deployment</li>
+                <li><span className="process-check">✓</span> Full Architecture Docs</li>
+                <li><span className="process-check">✓</span> Post-Launch Support &amp; Handoff</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         {/* Work Experience */}
         <section id="experience">
-          <h2>Career Experience</h2>
+          <div className="section-header">
+            <span className="section-eyebrow">Work History</span>
+            <h2>Engineering Leadership &amp; Career</h2>
+            <p className="section-subtitle">
+              6+ years of production experience driving software architecture, technical velocity, and cross-functional engineering teams.
+            </p>
+          </div>
           <div className="experience-grid">
             <div className="card experience-card" ref={addToRefs}>
               <div className="card-header">
@@ -706,7 +868,13 @@ export default function Home() {
 
         {/* Education & Core Competencies */}
         <section id="education">
-          <h2>Education &amp; Credentials</h2>
+          <div className="section-header">
+            <span className="section-eyebrow">Credentials</span>
+            <h2>Education &amp; Qualifications</h2>
+            <p className="section-subtitle">
+              Academic excellence in distributed systems paired with continuous professional certifications.
+            </p>
+          </div>
           <div className="grid">
             <div className="card" ref={addToRefs}>
               <div className="card-header">
@@ -754,6 +922,45 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Client FAQ Section */}
+        <section id="faq">
+          <div className="section-header">
+            <span className="section-eyebrow">Client FAQ</span>
+            <h2>Frequently Asked Questions</h2>
+            <p className="section-subtitle">
+              Direct answers to common questions about availability, pricing models, timezones, and project onboarding.
+            </p>
+          </div>
+
+          <div className="faq-container">
+            {faqs.map((faq, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <div
+                  key={index}
+                  className={`faq-card ${isOpen ? "open" : ""}`}
+                  ref={addToRefs}
+                >
+                  <button
+                    type="button"
+                    className="faq-question-btn"
+                    onClick={() => setOpenFaq(isOpen ? null : index)}
+                    aria-expanded={isOpen}
+                  >
+                    <span>{faq.q}</span>
+                    <span className="faq-chevron">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </span>
+                  </button>
+                  {isOpen && <div className="faq-answer">{faq.a}</div>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Frictionless Contact Section */}
         <section id="contact" style={{ marginBottom: "var(--spacing-xl)" }}>
           <div className="contact-cta-card">
@@ -769,7 +976,8 @@ export default function Home() {
                 maxWidth: "640px",
                 margin: "0 auto var(--spacing-lg)",
                 color: "var(--text-secondary)",
-                fontSize: "1.05rem",
+                fontSize: "var(--font-lead)",
+                lineHeight: "1.6",
               }}
             >
               Whether you need to scale an enterprise backend, eliminate architecture bottlenecks, or engineer a high-performance web/mobile product from scratch, I'm ready to help you deliver.
@@ -853,6 +1061,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        </div>
       </main>
 
       <footer>

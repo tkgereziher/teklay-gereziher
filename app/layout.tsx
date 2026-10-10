@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: "Teklay Gereziher | Senior Full-Stack Engineer & System Architect",
-  description: "Senior Full-Stack Engineer & System Architect with 6+ years specializing in ASP.NET Core, Angular 19+, Laravel, and Flutter. Delivering resilient enterprise platforms and high-throughput systems supporting 10,000+ daily transactions.",
+  description: "Senior Full-Stack Engineer & System Architect with 6+ years specializing in ASP.NET Core, Angular 19+, Laravel, and Flutter. Delivering resilient enterprise platforms and scalable high-performance systems with 15+ production solutions delivered.",
   keywords: [
     "Teklay Gereziher",
     "Senior Software Engineer",
@@ -45,6 +45,17 @@ export default function RootLayout({
                   var theme = stored ? stored : 'light';
                   document.documentElement.setAttribute('data-theme', theme);
                 } catch(e) {}
+                function removeNextIndicators() {
+                  var el = document.getElementById('next-logo');
+                  if (el) el.remove();
+                  var portals = document.querySelectorAll('nextjs-portal');
+                  portals.forEach(function(p) { p.remove(); });
+                }
+                removeNextIndicators();
+                if (typeof MutationObserver !== 'undefined') {
+                  var obs = new MutationObserver(removeNextIndicators);
+                  obs.observe(document.documentElement, { childList: true, subtree: true });
+                }
               })();
             `,
           }}
